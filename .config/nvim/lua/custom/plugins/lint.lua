@@ -4,7 +4,7 @@ vim.pack.add { 'https://github.com/mfussenegger/nvim-lint' }
 
 local lint = require 'lint'
 lint.linters_by_ft = {
-  markdown = { 'markdownlint' }, -- Make sure to install `markdownlint` via mason / npm
+  markdown = { 'markdownlint-cli2' }, -- Make sure to install `markdownlint` via mason / npm
   go = { 'golangcilint' }, -- Make sure to install `golangci-lint` via mason
 }
 
@@ -52,6 +52,22 @@ vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
     -- file path that does not exist.
     local buf = vim.api.nvim_buf_get_name(0)
     if buf == '' or vim.fn.filereadable(buf) ~= 1 then return end
+
+    -- Skip filetypes whose configured linters are not installed on this
+    -- machine. This prevents noisy ENOENT errors every time a Markdown or
+    -- Go buffer is entered before the required tools are available.
+    local ft = vim.bo.filetype
+    local linters = lint.linters_by_ft[ft] or {}
+    local any_available = false
+    for _, linter_name in ipairs(linters) do
+      local linter = lint.linters[linter_name]
+      local cmd = linter and linter.cmd or linter_name
+      if vim.fn.executable(cmd) == 1 then
+        any_available = true
+        break
+      end
+    end
+    if not any_available then return end
 
     lint.try_lint()
   end,
