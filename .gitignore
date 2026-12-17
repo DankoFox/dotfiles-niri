@@ -7,3 +7,8 @@ bookmark-metadata
 *.swo
 *~
 /.config/nvim/nvim.log
+
+# Local secrets (never commit)
+.zshrc.local
+*.env
+.env

@@ -29,3 +29,6 @@ export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 export PATH="/home/danko/.bun/bin:$PATH"
+
+# Machine-local secrets (not tracked by git)
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
