@@ -74,7 +74,8 @@ window#waybar.hidden {
 
 #custom-power,
 #custom-wallpaper,
-#custom-nightlight {
+#custom-nightlight,
+#custom-idle {
   padding: 0 10px;
   background-color: transparent;
   transition: all 0.2s ease;
@@ -110,6 +111,18 @@ window#waybar.hidden {
 }
 
 #custom-nightlight:hover {
+  background-color: #3c3836;
+}
+
+#custom-idle {
+  color: #a89984; /* Muted gray (active/idle timer armed) */
+}
+
+#custom-idle.paused {
+  color: #fb4934; /* Gruvbox red (idle paused) */
+}
+
+#custom-idle:hover {
   background-color: #3c3836;
 }
 

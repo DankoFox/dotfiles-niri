@@ -45,7 +45,8 @@
         "modules": [
             "custom/power",
             "custom/wallpaper",
-            "custom/nightlight"
+            "custom/nightlight",
+            "custom/idle"
         ]
     },
 
@@ -71,6 +72,16 @@
         "on-click": "~/.config/niri/toggle-nightlight.sh",
         "signal": 8,
         "interval": 300,
+        "tooltip": true
+    },
+
+    "custom/idle": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "~/.config/waybar/scripts/idle-inhibit.sh status",
+        "on-click": "~/.config/waybar/scripts/idle-inhibit.sh toggle",
+        "signal": 9,
+        "interval": 10,
         "tooltip": true
     },
 

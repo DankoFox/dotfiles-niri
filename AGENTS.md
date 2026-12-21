@@ -134,10 +134,11 @@ Progressively expanding and refining the Niri desktop environment. Work through 
 - [x] **2. Idle Management Daemon (`hypridle`)**
   - Companion daemon to `hyprlock` for idle timeouts and power management.
   - Configured in `~/.config/hypr/hypridle.conf` with balanced stages:
-    - 2.5 min (150s): Dim screen backlight to 10% (safe for both desktop & laptop).
-    - 5 min (300s): Lock session via `hyprlock`.
-    - 6 min (360s): Turn off displays via `niri msg action power-off-monitors`.
-    - 30 min (1800s): Suspend PC (`systemctl suspend`).
+    - 5 min (300s): Dim screen backlight to 10% (safe for both desktop & laptop).
+    - 15 min (900s): Lock session via `hyprlock`.
+    - 20 min (1200s): Turn off displays via `niri msg action power-off-monitors`.
+    - Suspend listener is present but commented out (disabled).
+  - Pauseable from Waybar via `custom/idle` (`~/.config/waybar/scripts/idle-inhibit.sh`), which holds a systemd `idle` inhibitor; hypridle honours it via `ignore_systemd_inhibit = false`.
   - Tracked in `packages/pacman.txt`, autostarted in `autostart.kdl`.
 
 - [x] **3. Notification Daemon (`mako`)**
