@@ -2,9 +2,12 @@
 ## ░▀▀█░░█░░█▀█░█▀▄░▀▀█░█▀█░░█░░█▀▀
 ## ░▀▀▀░░▀░░▀░▀░▀░▀░▀▀▀░▀░▀░▀▀▀░▀░░
 
+"$schema" = 'https://starship.rs/config-schema.json'
+
 # Setups
-format="$directory$git_branch$character"
-right_format = """$git_status$cmd_duration"""
+palette = 'gruvbox'
+format="$os$username$hostname$container$directory$git_branch$git_state$docker_context$conda$sudo$jobs$character"
+right_format = """$git_status$cmd_duration$time$status"""
 add_newline = true
 
 # Other languages configurations:
@@ -22,43 +25,128 @@ java.disabled = true
 golang.disabled = true
 
 [conda]
-format = ' [$symbol$environment](dimmed green) '
+format = "[]($style)[[󰏗 ](bg:color_bg1 fg:color_aqua bold)$environment](bg:color_bg1 fg:color_aqua)[ ]($style)"
+style = "bg:none fg:color_bg1"
+
+[os]
+disabled = false
+format = "[]($style)[$symbol](bg:color_bg1 fg:color_orange bold)[ ]($style)"
+style = "bg:none fg:color_bg1"
+
+[os.symbols]
+Arch = "󰣇 "
+EndeavourOS = " "
+Linux = "󰌽 "
+
+[username]
+show_always = false
+format = "[]($style)[[󰀄 ](bg:color_bg1 fg:color_yellow bold)$user](bg:color_bg1 fg:color_yellow)[ ]($style)"
+style_user = "bg:none fg:color_bg1"
+style_root = "bg:none fg:color_red"
+
+[hostname]
+ssh_only = true
+trim_at = "."
+format = "[]($style)[[󰒋 ](bg:color_bg1 fg:color_aqua bold)$hostname](bg:color_bg1 fg:color_aqua)[ ]($style)"
+style = "bg:none fg:color_bg1"
+
+[container]
+format = "[]($style)[[󰡨 ](bg:color_bg1 fg:color_blue bold)$name](bg:color_bg1 fg:color_blue)[ ]($style)"
+style = "bg:none fg:color_bg1"
+
+[docker_context]
+disabled = false
+only_with_files = true
+format = "[]($style)[[ ](bg:color_bg1 fg:color_blue bold)$context](bg:color_bg1 fg:color_blue)[ ]($style)"
+style = "bg:none fg:color_bg1"
+
+[jobs]
+format = "[]($style)[[󰒓 ](bg:color_bg1 fg:color_bright_yellow bold)$number](bg:color_bg1 fg:color_bright_yellow)[ ]($style)"
+style = "bg:none fg:color_bg1"
+number_threshold = 1
+
+[sudo]
+disabled = false
+format = "[]($style)[[󰌾 ](bg:color_yellow fg:color_bg0 bold)$symbol](bg:color_yellow fg:color_bg0)[ ]($style)"
+style = "bg:none fg:color_yellow"
+symbol = "sudo"
+
+[status]
+disabled = false
+format = "[]($style)[[󰅖 ](bg:color_red fg:color_fg0 bold)$status](bg:color_red fg:color_fg0)[ ]($style)"
+style = "bg:none fg:color_red"
+
+[time]
+disabled = false
+time_format = "%R"
+format = "[]($style)[[󰥔 ](bg:color_bg1 fg:color_blue bold)$time](bg:color_bg1 fg:color_fg1)[ ]($style)"
+style = "bg:none fg:color_bg1"
 
 # Prompt symbols 
 [character]
-success_symbol = "[](#458588 bold)"
-error_symbol = "[](#cc241d)"
-vicmd_symbol = "[](#f6c177)"
+success_symbol = "[](fg:color_blue bold)"
+error_symbol = "[](fg:color_red)"
+vicmd_symbol = "[](fg:color_gold)"
 
 [directory]
-format = "[]($style)[ ](bg:#d79921 fg:#282828)[$path](bg:#d79921 fg:#ebdbb2 bold)[ ]($style)"
-style = "bg:none fg:#d79921"
+format = "[]($style)[ ](bg:color_yellow fg:color_bg0)[$path](bg:color_yellow fg:color_fg1 bold)[$read_only]($read_only_style)[ ]($style)"
+style = "bg:none fg:color_yellow"
 truncation_length = 3
-truncate_to_repo=false
+truncation_symbol = "…/"
+truncate_to_repo = false
+read_only = " "
+read_only_style = "bg:color_yellow fg:color_red bold"
+
+[directory.substitutions]
+"Documents" = "󰈙 Documents"
+"Downloads" = " Downloads"
+"Music" = "󰝚 Music"
+"Pictures" = " Pictures"
+"Developer" = "󰲋 Developer"
+"Code" = "󰲋 Code"
 
 [git_branch]
-format = "[]($style)[[ ](bg:#3c3836 fg:#b8bb26 bold)$branch](bg:#3c3836 fg:#b8bb26)[ ]($style)"
-style = "bg:none fg:#3c3836"
+format = "[]($style)[[ ](bg:color_bg1 fg:color_green bold)$branch](bg:color_bg1 fg:color_green)[ ]($style)"
+style = "bg:none fg:color_bg1"
+
+[git_state]
+format = "[]($style)[[󰏗 ](bg:color_bg1 fg:color_bright_yellow bold)$state( $progress_current/$progress_total)](bg:color_bg1 fg:color_bright_yellow)[ ]($style)"
+style = "bg:none fg:color_bg1"
 
 [git_status]
 # $all status$ahead_behind
-format = "[]($style)[$all_status$ahead_behind](bg:#3c3836 fg:#ebdbb2)[ ]($style)"
-style = "bg:none fg:#3c3836"
+format = "[]($style)[$all_status$ahead_behind](bg:color_bg1 fg:color_fg1)[ ]($style)"
+style = "bg:none fg:color_bg1"
 conflicted = "="
 ahead =	"⇡${count}"
 behind = "⇣${count}"
 diverged = "⇕⇡${ahead_count}⇣${behind_count}"
-up_to_date = ""
+up_to_date = "󰄬"
 untracked = "?${count}"
-stashed = ""
+stashed = "󰏖"
 modified = "!${count}"
 staged = "+${count}"
 renamed = "»${count}"
-deleted = "${count}"
+deleted = "󰅖${count}"
 
 [cmd_duration]
-min_time = 1
+min_time = 1000
 # duration & style 
-format = "[]($style)[[󰔚 ](bg:#3c3836 fg:#fb4934 bold)$duration](bg:#3c3836 fg:#ebdbb2)[ ]($style)"
+format = "[]($style)[[󰔚 ](bg:color_bg1 fg:color_bright_red bold)$duration](bg:color_bg1 fg:color_fg1)[ ]($style)"
 disabled = false
-style = "bg:none fg:#3c3836"
+style = "bg:none fg:color_bg1"
+
+[palettes.gruvbox]
+color_bg0 = '#282828'
+color_bg1 = '#3c3836'
+color_fg0 = '#fbf1c7'
+color_fg1 = '#ebdbb2'
+color_yellow = '#d79921'
+color_bright_yellow = '#fabd2f'
+color_green = '#b8bb26'
+color_aqua = '#8ec07c'
+color_blue = '#458588'
+color_red = '#cc241d'
+color_bright_red = '#fb4934'
+color_orange = '#fe8019'
+color_gold = '#f6c177'
